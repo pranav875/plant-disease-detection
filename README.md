@@ -111,7 +111,7 @@ Example output:
 python app/app.py
 ```
 
-Open http://localhost:5000 and upload a leaf image.
+Open http://localhost:8080 and upload a leaf image.
 
 ---
 
