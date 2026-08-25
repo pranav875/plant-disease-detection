@@ -1,0 +1,257 @@
+/* ──────────────────────────────────────────────────────────────────────
+   style.css  —  Potato Leaf Disease Classifier
+   Clean, accessible, responsive design.
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ── CSS variables ─────────────────────────────────────────────────── */
+:root {
+  --green-dark  : #1b5e20;
+  --green-mid   : #2e7d32;
+  --green-light : #43a047;
+  --green-pale  : #e8f5e9;
+  --orange      : #f57c00;
+  --red         : #c62828;
+  --grey-100    : #f5f5f5;
+  --grey-200    : #eeeeee;
+  --grey-400    : #bdbdbd;
+  --grey-600    : #757575;
+  --grey-800    : #424242;
+  --white       : #ffffff;
+  --radius      : 12px;
+  --shadow      : 0 4px 20px rgba(0,0,0,.10);
+  --transition  : 0.2s ease;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--grey-100);
+  color: var(--grey-800);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Accessibility ─────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 3px solid var(--green-light); outline-offset: 2px; }
+
+/* ── Header ────────────────────────────────────────────────────────── */
+.site-header {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-light));
+  color: var(--white);
+  padding: 1.4rem 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.header-icon  { font-size: 2.4rem; }
+h1            { font-size: 1.6rem; font-weight: 700; letter-spacing: -.3px; }
+.subtitle     { font-size: .9rem; opacity: .85; margin-top: .2rem; }
+
+/* ── Main layout ───────────────────────────────────────────────────── */
+.container {
+  flex: 1;
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1.2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 680px) {
+  .container { grid-template-columns: 1fr; }
+}
+
+/* ── Card ──────────────────────────────────────────────────────────── */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.8rem;
+}
+.card h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  margin-bottom: 1.2rem;
+}
+
+/* ── Drop zone ─────────────────────────────────────────────────────── */
+.drop-zone {
+  border: 2px dashed var(--grey-400);
+  border-radius: var(--radius);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+  overflow: hidden;
+  position: relative;
+}
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: var(--green-light);
+  background: var(--green-pale);
+}
+.drop-zone-content {
+  text-align: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+.drop-icon    { font-size: 3rem; display: block; margin-bottom: .6rem; }
+.drop-primary { font-weight: 600; color: var(--grey-800); }
+.drop-hint    { font-size: .82rem; color: var(--grey-600); margin-top: .3rem; }
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  max-height: 300px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────────── */
+.button-row {
+  display: flex;
+  gap: .8rem;
+  margin-top: 1rem;
+}
+.btn {
+  flex: 1;
+  padding: .65rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition), transform var(--transition);
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:not(:disabled):hover  { opacity: .88; }
+.btn:not(:disabled):active { transform: scale(.97); }
+
+.btn-primary   { background: var(--green-mid);  color: var(--white); }
+.btn-secondary { background: var(--grey-200);   color: var(--grey-800); }
+
+/* ── Result card states ────────────────────────────────────────────── */
+.result-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 340px;
+}
+.hidden { display: none !important; }
+
+/* idle */
+.result-idle {
+  text-align: center;
+  color: var(--grey-600);
+}
+.result-idle-icon { font-size: 3rem; display: block; margin-bottom: .8rem; }
+
+/* loading */
+.result-loading {
+  text-align: center;
+  color: var(--grey-600);
+}
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--grey-200);
+  border-top-color: var(--green-light);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* error */
+.result-error {
+  text-align: center;
+  color: var(--red);
+}
+.result-error-icon { font-size: 2.4rem; display: block; margin-bottom: .6rem; }
+
+/* success */
+.prediction-badge {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--green-pale);
+  margin-bottom: 1rem;
+}
+.prediction-badge.blight-early { background: #fff3e0; }
+.prediction-badge.blight-late  { background: #ffebee; }
+
+.badge-icon  { font-size: 2rem; }
+.badge-label {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+.blight-early .badge-label { color: var(--orange); }
+.blight-late  .badge-label { color: var(--red); }
+
+.confidence-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .92rem;
+  color: var(--grey-600);
+  margin-bottom: 1.1rem;
+}
+.confidence-value { font-weight: 700; font-size: 1.1rem; color: var(--grey-800); }
+
+/* probability bars */
+.prob-bars { display: flex; flex-direction: column; gap: .55rem; margin-bottom: 1.2rem; }
+
+.prob-item        { display: flex; flex-direction: column; gap: .2rem; }
+.prob-header      { display: flex; justify-content: space-between; font-size: .83rem; }
+.prob-class       { font-weight: 600; }
+.prob-pct         { color: var(--grey-600); }
+.prob-bar-track   { height: 8px; background: var(--grey-200); border-radius: 4px; overflow: hidden; }
+.prob-bar-fill    {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--green-light);
+  transition: width .5s ease;
+}
+.prob-bar-fill.bar-orange { background: var(--orange); }
+.prob-bar-fill.bar-red    { background: var(--red); }
+
+/* disease info box */
+.disease-info {
+  background: var(--grey-100);
+  border-left: 4px solid var(--green-mid);
+  border-radius: 0 8px 8px 0;
+  padding: .75rem 1rem;
+  font-size: .87rem;
+  color: var(--grey-800);
+  line-height: 1.55;
+}
+.disease-info.info-orange { border-left-color: var(--orange); }
+.disease-info.info-red    { border-left-color: var(--red); }
+
+/* ── Footer ────────────────────────────────────────────────────────── */
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: .8rem;
+  color: var(--grey-600);
+  background: var(--grey-200);
+  margin-top: auto;
+}

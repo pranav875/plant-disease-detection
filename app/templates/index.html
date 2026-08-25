@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Potato Leaf Disease Classifier</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <span class="header-icon">🌿</span>
+      <div>
+        <h1>Potato Leaf Disease Classifier</h1>
+        <p class="subtitle">Upload a leaf photo — detects Healthy, Early Blight, or Late Blight</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main layout ────────────────────────────────────────────────── -->
+  <main class="container">
+
+    <!-- Left panel: upload + preview -->
+    <section class="card upload-card" aria-label="Upload section">
+      <h2>Upload Leaf Image</h2>
+
+      <!-- Drag-and-drop zone -->
+      <div
+        class="drop-zone"
+        id="dropZone"
+        role="button"
+        tabindex="0"
+        aria-label="Click or drag an image here to upload"
+      >
+        <div class="drop-zone-content" id="dropContent">
+          <span class="drop-icon">📷</span>
+          <p class="drop-primary">Click to select or drag & drop</p>
+          <p class="drop-hint">JPG, PNG, BMP · max 10 MB</p>
+        </div>
+        <!-- Preview replaces the text once an image is chosen -->
+        <img
+          id="previewImage"
+          class="preview-image hidden"
+          alt="Selected leaf preview"
+        />
+      </div>
+
+      <!-- Hidden file input -->
+      <input
+        type="file"
+        id="fileInput"
+        accept="image/jpeg,image/png,image/bmp,image/webp"
+        aria-label="File chooser"
+        hidden
+      />
+
+      <!-- Action buttons -->
+      <div class="button-row">
+        <button class="btn btn-secondary" id="clearBtn" disabled>
+          Clear
+        </button>
+        <button class="btn btn-primary" id="analyseBtn" disabled>
+          Analyse Leaf
+        </button>
+      </div>
+    </section>
+
+    <!-- Right panel: results -->
+    <section class="card result-card" aria-label="Results section" aria-live="polite">
+
+      <!-- Idle state -->
+      <div class="result-idle" id="resultIdle">
+        <span class="result-idle-icon">🔬</span>
+        <p>Upload an image to see the prediction</p>
+      </div>
+
+      <!-- Loading spinner -->
+      <div class="result-loading hidden" id="resultLoading" aria-busy="true">
+        <div class="spinner" role="status">
+          <span class="sr-only">Analysing...</span>
+        </div>
+        <p>Analysing leaf...</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="result-error hidden" id="resultError" role="alert">
+        <span class="result-error-icon">⚠️</span>
+        <p id="errorMessage">Something went wrong.</p>
+      </div>
+
+      <!-- Success state -->
+      <div class="result-success hidden" id="resultSuccess">
+        <div class="prediction-badge" id="predictionBadge">
+          <span class="badge-icon" id="badgeIcon">✅</span>
+          <span class="badge-label" id="predictionLabel">Healthy</span>
+        </div>
+
+        <div class="confidence-row">
+          <span class="confidence-text">Confidence</span>
+          <span class="confidence-value" id="confidenceValue">—</span>
+        </div>
+
+        <!-- Probability bars -->
+        <div class="prob-bars" id="probBars" aria-label="Probability breakdown"></div>
+
+        <!-- Disease info -->
+        <div class="disease-info" id="diseaseInfo"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>Powered by MobileNetV2 · TensorFlow · Flask &nbsp;|&nbsp; Nest</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
